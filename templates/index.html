@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Rating App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+   <nav class="navbar">
+
+    <h2>☕ Coffee Rating App</h2>
+
+    <div class="nav-right">
+        <span>Welcome, {{ session['user'] }}</span>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <h1>☕ Coffee Rating Dashboard</h1>
+
+    <div class="chart-container">
+    <canvas id="voteChart"></canvas>
+</div>
+    <div class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search coffee..."
+        onkeyup="searchCoffee()">
+</div>
+    
+
+    <p class="subtitle">
+        Discover, rate and rank your favorite coffee drinks.
+    </p>
+
+    <div class="dashboard">
+
+        <div class="dashboard-card">
+            <h3>Total Votes</h3>
+            <h2>{{ total_votes }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Coffee Types</h3>
+            <h2>{{ coffees|length }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Top Coffee</h3>
+            <h2>{{ coffees[0]['name'] }}</h2>
+        </div>
+
+    </div>
+
+</section>
+<div class="container">
+
+{% for coffee in coffees %}
+
+<div class="card">
+
+    <img src="{{ coffee['image'] }}" width="250">
+
+    <h2>
+    {{ coffee['name'] }}
+   {% if loop.index == 1 %}
+<span class="badge gold">🥇 Rank #1</span>
+
+{% elif loop.index == 2 %}
+<span class="badge silver">🥈 Rank #2</span>
+
+{% elif loop.index == 3 %}
+<span class="badge bronze">🥉 Rank #3</span>
+
+{% endif %}
+</h2>
+    <p>{{ coffee['description'] }}</p>
+
+<p class="rating">
+    ⭐ {{ coffee['rating'] }}/5
+</p>
+
+<h3>Votes : {{ coffee['votes'] }}</h3>
+    <div class="progress">
+    <div class="progress-fill"
+         style="width: {{ coffee['percentage'] }}%;">
+    </div>
+</div>
+
+<p>{{ coffee['percentage'] }}% of total votes</p>
+
+    <a href="/vote/{{ coffee['id'] }}">
+    <button>Vote 👍</button>
+</a>
+<form action="/review/{{ coffee['id'] }}" method="POST" class="review-form">
+
+    <textarea
+        name="review"
+        placeholder="Write your review..."
+        required></textarea>
+
+    <button type="submit">
+        Submit Review
+    </button>
+
+</form>
+<div class="reviews">
+
+{% for review in coffee['reviews'] %}
+
+<div class="review-card">
+    <strong>{{ review[0] }}</strong><br>
+    {{ review[1] }}
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+<footer class="footer">
+    <p>☕ Coffee Rating App | Built with Flask, SQLite, HTML, CSS & JavaScript</p>
+</footer>
+<script>
+const coffeeNames = [
+{% for coffee in coffees %}
+"{{ coffee['name'] }}",
+{% endfor %}
+];
+
+const coffeeVotes = [
+{% for coffee in coffees %}
+{{ coffee['votes'] }},
+{% endfor %}
+];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

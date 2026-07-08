@@ -1,0 +1,281 @@
+.navbar{
+    background:#5d4037;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+.navbar h2{
+    font-size:28px;
+}
+
+.nav-right{
+    font-size:18px;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+h1{
+    text-align:center;
+    margin:40px;
+    color:#5d4037;
+    font-size:42px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+
+    padding-bottom:50px;
+}
+
+.card{
+    width:340px;
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    transition:.35s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 45px rgba(0,0,0,.2);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card h2{
+    margin-top:20px;
+    color:#5d4037;
+}
+
+.card p{
+    margin:15px;
+    color:#666;
+}
+
+.card h3{
+    margin-bottom:20px;
+}
+
+button{
+    background:linear-gradient(90deg,#6f4e37,#9c6b4b);
+    color:white;
+    border:none;
+    padding:14px 35px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+    margin:20px;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 10px 25px rgba(111,78,55,.4);
+}
+.badge{
+    background:#FFD700;
+    color:#333;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    margin-left:8px;
+    font-weight:bold;
+}
+.hero{
+    text-align:center;
+    margin:40px 0;
+}
+
+.hero h1{
+    font-size:48px;
+    color:#5d4037;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#777;
+    font-size:18px;
+    margin-bottom:35px;
+}
+
+.dashboard{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.dashboard-card{
+    width:220px;
+    padding:25px;
+    border-radius:18px;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-8px);
+}
+
+.dashboard-card h3{
+    color:#888;
+    margin-bottom:12px;
+}
+
+.dashboard-card h2{
+    color:#5d4037;
+    font-size:34px;
+}
+.gold{
+    background:#FFD700;
+}
+
+.silver{
+    background:#C0C0C0;
+}
+
+.bronze{
+    background:#CD7F32;
+}
+.progress{
+    width:80%;
+    height:12px;
+    background:#ddd;
+    border-radius:20px;
+    margin:15px auto;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,#6f4e37,#b37b4d);
+    border-radius:20px;
+    transition:.5s;
+}
+.search-box{
+    text-align:center;
+    margin:25px 0;
+}
+
+.search-box input{
+    width:320px;
+    padding:12px 18px;
+    border:none;
+    border-radius:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    font-size:16px;
+    outline:none;
+}
+.chart-container {
+    width: 400px;
+    height: 400px;
+    margin: 30px auto;
+}
+
+#voteChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+.footer{
+    margin-top:60px;
+    padding:20px;
+    text-align:center;
+    background:#4b2e2b;
+    color:white;
+    font-size:15px;
+}
+.rating{
+    color:#ff9800;
+    font-size:18px;
+    font-weight:600;
+    margin:8px 0;
+}
+.logout-btn{
+    background:#e53935;
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:8px;
+    margin-left:20px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#c62828;
+}
+.review-form{
+    margin:15px;
+}
+
+.review-form textarea{
+    width:100%;
+    height:70px;
+    resize:none;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:10px;
+    font-size:14px;
+}
+.reviews{
+    margin:15px;
+    text-align:left;
+}
+
+.review-card{
+    background:#f4f4f4;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+    font-size:14px;
+}
+textarea{
+    width:90%;
+    height:70px;
+    margin-top:15px;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    resize:none;
+    font-size:14px;
+    font-family:Arial, sans-serif;
+}
+
+form button{
+    margin-top:10px;
+    width:90%;
+}
+
+h4{
+    margin-top:15px;
+    color:#6f4e37;
+}
+
+.card p strong{
+    color:#6f4e37;
+}
